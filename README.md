@@ -1,0 +1,79 @@
+# Diyabet hastalarında 30 gün içinde hastaneye yeniden yatışın tahmini
+
+**BIL361 Veri Bilimine Giriş · Dönem Projesi · Grup 08**
+İstanbul Medeniyet Üniversitesi · Dr. Tamer Uçar
+
+## Araştırma sorusu
+
+Diyabet tanılı hastaların 30 gün içinde hastaneye yeniden yatmasıyla en güçlü ilişkili yatış ve tedavi özellikleri hangileridir ve bu yeniden yatış, taburcu anında bilinen bilgilerden ne kadar doğru tahmin edilebilir?
+
+- **Hedef değişken:** `readmitted` → `readmit_30` (`<30` = 1, diğerleri = 0)
+- **Görev türü:** İkili sınıflandırma
+
+## Veri
+
+**Diabetes 130-US Hospitals for Years 1999–2008** — [UCI Machine Learning Repository #296](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
+
+- Lisans: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Atıf: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, 781670.
+- 101.766 yatış (satır), 50 sütun, 71.518 farklı hasta
+
+`data/raw/` altındaki dosyalar UCI'den indirildiği gibidir; **değiştirilmez**.
+
+## Klasör yapısı
+
+```
+BIL361_Grup_08/
+├── data/
+│   ├── raw/                       ← ham veri (değiştirilmez)
+│   │   ├── diabetic_data.csv
+│   │   └── IDS_mapping.csv
+│   └── interim/                   ← ara çıktılar
+│       ├── diabetes_clean.csv     ← #2'nin çıktısı, #3–#7 bunu okur
+│       └── ids_mapping_tidy.csv   ← IDS_mapping.csv'nin düzenli (uzun) hali
+├── notebooks/
+│   ├── 01_tanima_temizlik.ipynb   ← #1, #2
+│   ├── 02_kesif_cikarim.ipynb     ← #3, #4
+│   ├── 03_modelleme.ipynb         ← #5, #6
+│   └── 04_degerlendirme_etik.ipynb← #7
+├── BIL361_Grup08_Notebook.ipynb   ← final (#8'de birleştirilecek)
+├── requirements.txt
+└── README.md
+```
+
+## Görev dağılımı
+
+| Rol | Üye | Issue | Notebook aşaması |
+|---|---|---|---|
+| A | @ErtekBora | #1, #2 | 1. Problem tanımı · 2. Veri tanıma · 3. Temizlik |
+| B | @Burakcanoztolan | #3, #4 | 4. Keşifsel analiz · 5. İstatistiksel çıkarım |
+| C | @ishakturk | #5, #6 | 6. Modelleme · 7. Doğrulama (CV) |
+| D | @YagizhanCan | #7, #8 | 7. Test · 8. Etik · 9. Sonuç · final teslim |
+
+## Temizlenmiş veriyi okuma (`diabetes_clean.csv`)
+
+```python
+import pandas as pd
+
+df = pd.read_csv('../data/interim/diabetes_clean.csv',
+                 keep_default_na=False, na_values=[''],
+                 dtype={'diag_1': str, 'diag_2': str, 'diag_3': str})
+```
+
+- `keep_default_na=False` **şart**: aksi halde `A1Cresult`/`max_glu_serum` içindeki kategoriler yanlış okunabilir.
+- `diag_1/2/3` metin olarak okunmalı (`V57`, `E909` gibi kodlar var).
+- `admission_type_id`, `discharge_disposition_id`, `admission_source_id` **sayı gibi görünen kategorilerdir**; Pipeline'da kategorik sütun olarak ele alınmalı, ölçeklenmemeli.
+- `readmitted` (orijinal 3 sınıflı hedef) yalnızca keşif içindir; **modele girmez** (hedefin kendisidir, sızıntı yaratır).
+- `encounter_id`, `patient_nbr` modele girmez; `patient_nbr` yalnızca grup bazlı ayrımda kullanılır.
+
+## Çalışma kuralları
+
+- `.ipynb` dosyaları git'te kötü çakışır → herkes **kendi notebook'unda** çalışır, başkasınınkini düzenlemez.
+- Video ve slaytlar repoya girmez (yalnızca Classroom).
+- Ölçekleme, kodlama ve istatistikle doldurma yalnızca #5'teki Pipeline içinde, yalnızca eğitim verisine uydurulur.
+
+## Kurulum
+
+```bash
+pip install -r requirements.txt
+```

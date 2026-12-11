@@ -1,0 +1,15 @@
+# Video ve slaytlar repoya girmez (yalnızca Classroom)
+*.mp4
+*.mov
+*.pptx
+BIL361_Grup08_Slaytlar.pdf
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

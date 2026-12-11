@@ -1,0 +1,2 @@
+# Ham veri dosyaları satır sonu dönüşümü dahil hiç değiştirilmeden saklanır
+data/raw/* -text
