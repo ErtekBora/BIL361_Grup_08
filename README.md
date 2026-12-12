@@ -30,7 +30,11 @@ BIL361_Grup_08/
 │   │   └── IDS_mapping.csv
 │   └── interim/                   ← ara çıktılar
 │       ├── diabetes_clean.csv     ← #2'nin çıktısı, #3–#7 bunu okur
-│       └── ids_mapping_tidy.csv   ← IDS_mapping.csv'nin düzenli (uzun) hali
+│       ├── ids_mapping_tidy.csv   ← IDS_mapping.csv'nin düzenli (uzun) hali
+│       ├── egitim_test_ayrimi.csv ← #5: her yatışın eğitim/test kümesi (hasta bazlı)
+│       └── test_kumesi.csv        ← #6: #7'nin değerlendireceği test kümesi (öznitelikler dahil)
+├── models/
+│   └── secilen_model.joblib       ← #6: seçilen model (ön işleme + Random Forest Pipeline'ı)
 ├── notebooks/
 │   ├── 01_tanima_temizlik.ipynb   ← #1, #2
 │   ├── 02_kesif_cikarim.ipynb     ← #3, #4
@@ -49,6 +53,20 @@ BIL361_Grup_08/
 | B | @Burakcanoztolan | #3, #4 | 4. Keşifsel analiz · 5. İstatistiksel çıkarım |
 | C | @ishakturk | #5, #6 | 6. Modelleme · 7. Doğrulama (CV) |
 | D | @YagizhanCan | #7, #8 | 7. Test · 8. Etik · 9. Sonuç · final teslim |
+
+## Seçilen modeli ve test kümesini okuma (#7)
+
+```python
+import joblib, pandas as pd
+
+paket = joblib.load('../models/secilen_model.joblib')   # aynı scikit-learn sürümüyle: paket['sklearn_surumu']
+test = pd.read_csv('../data/interim/test_kumesi.csv', keep_default_na=False, na_values=[''],
+                   dtype={'admission_type_id': str, 'discharge_disposition_id': str, 'admission_source_id': str})
+model = paket['model']
+X_test, y_test = test[paket['oznitelikler']], test[paket['hedef']]
+```
+
+Ayrıntılar: `notebooks/03_modelleme.ipynb`, bölüm 6.13.
 
 ## Temizlenmiş veriyi okuma (`diabetes_clean.csv`)
 
