@@ -10,6 +10,17 @@ Diyabet tanılı hastaların 30 gün içinde hastaneye yeniden yatmasıyla en g�
 - **Hedef değişken:** `readmitted` → `readmit_30` (`<30` = 1, diğerleri = 0)
 - **Görev türü:** İkili sınıflandırma
 
+## Sonuç (özet)
+
+| Test kümesi (19.867 yatış, hiç görülmemiş hastalar) | F1 | Duyarlılık | Kesinlik | ROC-AUC |
+|---|---|---|---|---|
+| Random Forest (seçilen) | 0,277 | 0,491 | 0,193 | 0,664 |
+
+- En güçlü ilişkili iki özellik: **önceki yıl hastane başvuruları** ve **taburcu yeri**.
+- Model tek hasta için hüküm vermez, sıralama yapar: en riskli %10'da gerçek yeniden yatış oranı %26,6 (genel oranın 2,3 katı).
+
+Final notebook'u Colab'da aç: <https://colab.research.google.com/github/ErtekBora/BIL361_Grup_08/blob/main/BIL361_Grup08_Notebook.ipynb>
+
 ## Veri
 
 **Diabetes 130-US Hospitals for Years 1999–2008** — [UCI Machine Learning Repository #296](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
@@ -40,7 +51,8 @@ BIL361_Grup_08/
 │   ├── 02_kesif_cikarim.ipynb     ← #3, #4
 │   ├── 03_modelleme.ipynb         ← #5, #6
 │   └── 04_degerlendirme_etik.ipynb← #7
-├── BIL361_Grup08_Notebook.ipynb   ← final (#8'de birleştirilecek)
+├── BIL361_Grup08_Notebook.ipynb   ← #8: final notebook (13 başlık, dört ara notebook'un birleşimi)
+├── BIL361_Grup08_Notebook.html    ← #8: final notebook'un çıktılarıyla birlikte dışa aktarımı
 ├── requirements.txt
 └── README.md
 ```
