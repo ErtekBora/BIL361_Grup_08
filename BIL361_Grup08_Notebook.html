@@ -7842,7 +7842,7 @@ a.anchor-link {
 </tbody>
 </table>
 <blockquote>
-<p><strong>Çalıştırma:</strong> Notebook, Colab'da "Tümünü çalıştır" ile dosya yüklemeden çalışır; ham veri GitHub deposundan okunur. Tamamı yaklaşık 20–30 dakika sürer (tahmin, 2 çekirdekli Colab); en uzun kısım 8.1'deki hiperparametre aramasıdır.</p>
+<p><strong>Çalıştırma:</strong> Notebook, Colab'da "Tümünü çalıştır" ile dosya yüklemeden çalışır; ham veri GitHub deposundan okunur. Tamamı Colab'da yaklaşık 45 dakika sürdü (19 Aralık 2026 denemesi, standart çalışma zamanı); en uzun kısım 8.1'deki hiperparametre aramasıdır.</p>
 </blockquote>
 </div>
 </div>
@@ -17535,7 +17535,7 @@ lojistik regresyon daha çok hastayı yakalıyor (<strong>duyarlılık daha yük
 <li><strong>Büyük yapraklar (100):</strong> Tersi oluyor: duyarlılık %55–58'e çıkıyor, kesinlik %18'e iniyor.</li>
 <li><strong>ROC-AUC bütün kombinasyonlarda 0,666–0,671 arasında.</strong> Yani bu parametreler modelin hastaları risk sırasına dizme başarısını neredeyse değiştirmiyor; yalnızca duyarlılık–kesinlik dengesini kaydırıyor.</li>
 </ul>
-<p>Lojistik regresyonda <code>C</code>'nin etkisi daha da küçük (F1 0,271–0,276). En iyisi <code>C = 0,01</code>, yani güçlü düzenlileştirme; çok küçük <code>C</code> (0,001) ise modeli fazla basitleştirip skoru düşürüyor.</p>
+<p>Lojistik regresyonda <code>C</code>'nin etkisi daha da küçük (F1 0,271–0,276). En iyisi <code>C = 0,01</code>, yani güçlü düzenlileştirme; çok küçük <code>C</code> (0,001) ise modeli fazla basitleştirip skoru düşürüyor. <code>C = 0,01</code> ile <code>C = 10</code> neredeyse berabere: Google Colab'da yeniden çalıştırdığımızda <code>C = 10</code> çok küçük bir farkla birinci çıktı (F1 yine 0,276). Bu, seçilen modeli (Random Forest) ve test sonuçlarını etkilemiyor; 8.7'deki katsayılar <code>C = 0,01</code> ile hesaplanıyor.</p>
 </div>
 </div>
 </div>
@@ -19893,9 +19893,9 @@ Gerçek yeniden yatış oranı: 0,11
 </tr>
 <tr>
 <td><strong>Burakcan Öztolan</strong></td>
-<td>⚠️ <em>doldurulacak</em></td>
-<td>⚠️ <em>doldurulacak</em></td>
-<td>⚠️ <em>doldurulacak</em></td>
+<td>Claude (Anthropic, Claude Code)</td>
+<td>5 (5.1–5.8), 6 (6.1–6.8)</td>
+<td>Keşifsel analizdeki 7 grafiğin, groupby ve Wilson güven aralığı hesaplarının ve taburcu türü özetindeki merge işleminin; A1C testi için permütasyon testi, bootstrap güven aralığı ve duyarlılık analizinin; yaş grubu için ki-kare testi ve Cramér's V hesabının kodunun ve bu bölümlerin metinlerinin yazılması</td>
 </tr>
 <tr>
 <td><strong>İshak Türk</strong></td>
